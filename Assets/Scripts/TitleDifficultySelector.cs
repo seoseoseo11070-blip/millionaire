@@ -62,6 +62,10 @@ public class TitleDifficultySelector : MonoBehaviour, IPointerEnterHandler, IPoi
 
     void Update()
     {
+
+        if (TitleRulesOverlay.IsRulesVisible)
+            return;
+
         if (panelRoot != null)
         {
             Vector2 p = panelRoot.anchoredPosition;
@@ -86,11 +90,16 @@ public class TitleDifficultySelector : MonoBehaviour, IPointerEnterHandler, IPoi
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (TitleRulesOverlay.IsRulesVisible)
+            return;
+
         ToggleOpen();
     }
-
     public void ToggleOpen()
     {
+
+        if (TitleRulesOverlay.IsRulesVisible)
+            return;
 
         if (SfxPlayer.Instance != null)
             SfxPlayer.Instance.PlayPanelOpen();
@@ -143,6 +152,8 @@ public class TitleDifficultySelector : MonoBehaviour, IPointerEnterHandler, IPoi
     }
     private void ChangeDifficulty(int delta)
     {
+        if (TitleRulesOverlay.IsRulesVisible)
+            return;
         int value = (int)difficulty + delta;
         value = Mathf.Clamp(value, 0, 2);
         NpcDifficulty next = (NpcDifficulty)value;
