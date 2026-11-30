@@ -642,8 +642,21 @@ public class GameManager : MonoBehaviour
             int lastPlayer = lastPlayPlayerIndex;
 
             ClearFieldBecauseAllPassed();
-            if (lastPlayer >= 0)
+
+            if (lastPlayer >= 0 && lastPlayer < playerHands.Count
+                && !HasPlayerFinished(lastPlayer))
+            {
                 activePlayerIndex = lastPlayer;
+                StartTurnLoop();
+                return;
+            }
+
+            if (lastPlayer >= 0)
+            {
+                activePlayerIndex = lastPlayer;
+                NextTurn();
+                return;
+            }
 
             NextTurn();
             return;
